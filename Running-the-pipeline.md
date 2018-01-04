@@ -1,4 +1,4 @@
-# Running the program
+# Running the pipeline
 
 1. <a href="#command">Command line</a>
 1. <a href="#running">Running the program?</a>
