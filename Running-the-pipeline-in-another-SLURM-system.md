@@ -24,7 +24,7 @@ fastq files should be compressed in gz format and follow this naming convention:
 
 ### Requesting nodes and time
 
-I used two types of partitions: short and regular. 'short', in our cluster, perform jobs that are expected to last 30 minutes or less; 'regular' can run jobs to up to 7 days. **Change the opening lines of all scripts (Absolutely ALL!)** to match the partition names in your system. Look for lines starting with `#SBATCH --partition=`. Chose partition types that best match the originals, i.e., replace `short` with whatever partition in your system runs smalls jobs and `regular` with that for heavier computation. Chosing the right partitions will improve the pipeline performance.
+I used two types of partitions: short and regular. 'short', in our cluster, perform jobs that are expected to last 30 minutes or less; 'regular' can run jobs to up to 7 days. **Change the opening lines of all scripts (Absolutely ALL!)** to match the partition names in your system. Look for lines starting with `#SBATCH --partition=`. Chose partition types that best match the originals, i.e., replace `short` with whatever partition in your system runs smalls jobs and `regular` with that for heavier computation. Choosing the right partitions will improve the pipeline performance.
 
 System administrator may enforce memory and time limits - if needed, modify lines starting with `#SBATCH --time=` and `#SBATCH --mem=` to match those limits.
 
@@ -44,4 +44,4 @@ This is a quirk of some SLURM system: you may have to define the path to some pr
 
 ### Job limits
 
-System administrator may limit the number of jobs an user can send at once. The pipeline will schedule a maximum of five jobs per sample at a time; therefore, if there are, lets say, 1000 samples, a pesimistic estimate is that you'll put 5000 jobs in the queue (of course, this is a rough estimate - sample1 may have finished by the time sample999 gets to start.) Subdivide your data set if you are in risk of hitting the system's quota.
+System administrator may limit the number of jobs an user can send at once. The pipeline will schedule a maximum of five jobs per sample at a time; therefore, if there are, lets say, 1000 samples, a pessimistic estimate is that you'll put 5000 jobs in the queue (of course, this is a rough estimate - sample1 may have finished by the time sample999 gets to start.) Subdivide your data set if you are in risk of hitting the system's quota.
