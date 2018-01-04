@@ -1,8 +1,8 @@
 # Running the pipeline in another SLURM system
 
-I designed these scripts to run on the HPCC of the University of Groningen, which uses SLURM Version 16.05. You may have to edit some lines to get the scripts running on another cluster. Here, I provide instructions on where to look at and what to change. [The change may be trickier if your cluster runs a different scheduler](migrating_the_pipeline_others.mkd). Nonetheless, if you are in need of adapting these scripts, write me an email and I'll be happy to help in what I can.
+I designed these scripts to run on the HPCC of the University of Groningen, which uses SLURM Version 16.05. You may have to edit some lines to get the scripts running on another cluster. Here, I provide instructions on where to look at and what to change. [[The change may be trickier if your cluster runs a different scheduler|Migrating the pipeline to a non-SLURM system]]. Nonetheless, if you are in need of adapting these scripts, write me an email and I'll be happy to help in what I can.
 
-Review [the program architecture](pipeline_architecture.mkd) before doing editing the scripts.
+Review [the program architecture|Pipeline architecture] before doing editing the scripts.
 
 ## General guidance
 
