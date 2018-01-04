@@ -20,8 +20,8 @@ This pipeline was created to provide an easy-to-use tool for field biologist, ta
 
 ## What Design Principle Underlies This Pipeline?
 
-This pipeline uses SLURM to distribute its many subprocesses in a HPCC. By dispersing its substeps, this pipeline can lever the computational load, avoid dangerous overlaps, and optimize the delivery time of the final alignment. Also, the pipeline is foolproof: it will refuse to run and return instructions when parameter are misplaced. Finally, this pipeline has been designed to work in a transparent fashion - all intermediate files can be retrieved so you, with your own scripts, can verify the underlying logic behind every step and if the results meet your expectations.
+This pipeline uses SLURM to distribute its many subprocesses in a HPCC. By dispersing its sub steps, this pipeline can lever the computational load, avoid dangerous overlaps, and optimize the delivery time of the final alignment. Also, the pipeline is foolproof: it will refuse to run and return instructions when parameter are misplaced. Finally, this pipeline has been designed to work in a transparent fashion - all intermediate files can be retrieved so you, with your own scripts, can verify the underlying logic behind every step and if the results meet your expectations.
 
-Instructions on how to adapt the pipeline to work with other schedulers are provided [here](migrating_the_pipeline.mkd).
+Instructions on how to adapt the pipeline to work with other schedulers are provided [[here|(migrating_the_pipeline.mkd].
 
 This pipeline uses [MITObim](https://github.com/chrishah/MITObim) and [MIRA](http://mira-assembler.sourceforge.net/docs/DefinitiveGuideToMIRA.html) capabilities. Check their literature to understand how the assemblies are performed...
