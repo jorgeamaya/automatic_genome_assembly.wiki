@@ -4,7 +4,7 @@
 1. <a href="#running">Running the program?</a>
 1. <a href="#trouble">Trouble shooting and recommendations</a>
 
-Check the [pipeline architecture](pipeline_architecture.mkd) to understand how the program works and what to expect.
+Check the [[pipeline architecture|Pipeline Architecture]] to understand how the program works and what to expect.
 
 <a name="command" />
 
