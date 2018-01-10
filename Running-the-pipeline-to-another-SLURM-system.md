@@ -24,7 +24,7 @@ fastq files should be compressed in gz format and follow this naming convention:
 
 ### Requesting nodes and time
 
-I used two types of partitions: short and regular. 'short', in our cluster, perform jobs that are expected to last 30 minutes or less; 'regular' can run jobs to up to 7 days. **Change the opening lines of all scripts (Absolutely ALL!)** to match the partition names in your system. Look for lines starting with `#SBATCH --partition=`. Chose partition types that best match the originals, i.e., replace `short` with whatever partition in your system runs smalls jobs and `regular` with that for heavier computation. Choosing the right partitions will improve the pipeline performance.
+I used two types of partitions: short and regular. 'short', in our cluster, performs jobs that are expected to last 30 minutes or less; 'regular' can run jobs to up to 7 days. **Change the opening lines of all scripts (Absolutely ALL!)** to match the partition names in your system. Look for lines starting with `#SBATCH --partition=`. Choose partition types that best match the originals, i.e., replace `short` with whatever partition in your system runs smalls jobs and `regular` with that for heavier computation. Choosing the right partitions will improve the pipeline performance.
 
 System administrator may enforce memory and time limits - if needed, modify lines starting with `#SBATCH --time=` and `#SBATCH --mem=` to match those limits.
 
