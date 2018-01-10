@@ -20,7 +20,7 @@ The program contains a master.sh script that loads the files and distributes the
 1. Sample_Reads: Subsample reads starting at rate 0.05.
 2. Assembly_Reads: Assemble the sequence.
 3. Alignment_Reads: Align the sequence to reference genome.
-4. Quality_Evaluation: Evaluate the quality of the alignment (only of the coding region. See [[Why provide the length of the coding region (-l)|Running the pipeline]].)
+4. Quality_Evaluation: Evaluate the quality of the alignment (only of the coding region. See [[Why providing the length of the coding region (-l)|Running the pipeline]].)
 
 If the assembly contains ambiguities, the process will restart from step one increasing the sampling rate by 0.05 at a time.
 
