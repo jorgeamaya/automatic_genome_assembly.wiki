@@ -8,7 +8,7 @@
 
 ## How the pipeline works
 
-This pipeline tries to find the best possible assembly using MITObim, assumed here to be assemblies with the lowest number of ambiguities. Reducing ambiguous calls depends on finding the right sub sampling rate. The reason behind this is that, while several copies of the mitochondrial genome can be present in a cell, there are only two copies of the nuclear genome; therefore, reads must be sub sampled to avoid conflicting overlap between mitochondrial reads and the nuclear copy of the mitochondrial genome. For more info on the reasons behind sub sampling read [MITObim](https://github.com/chrishah/MITObim) and [MIRA](http://mira-assembler.sourceforge.net/docs/DefinitiveGuideToMIRA.html) documentation. Then, what this pipeline will do with is to test sampling rates at increasing rate until it finds a sampling rate that produces an assembly no ambiguities. If it turns impossible to obtain an assembly with no ambiguities, the pipeline will recommend the sampling rate that produces assembly with the lowest number of ambiguities. This process is done individually for each sample.
+This pipeline tries to find the best possible assembly using MITObim, assumed here to be assemblies with the lowest number of ambiguities. Reducing ambiguous calls depends on finding the right sub sampling rate. The reason why quality depends on sampling rate is that, while several copies of the mitochondrial genome can be present in a cell, there are only two copies of the nuclear genome; therefore, reads must be sub sampled to avoid conflicting overlap between mitochondrial reads and reads from the nuclear copy of the mitochondrial genome (For more information on the reasons behind sub sampling, read [MITObim](https://github.com/chrishah/MITObim) and [MIRA](http://mira-assembler.sourceforge.net/docs/DefinitiveGuideToMIRA.html) documentation). Then, what the pipeline does is testing increasing sampling rates until it finds the one that produces an assembly with no ambiguities. If it turns impossible to obtain an assembly with no ambiguities, the pipeline recommends the sampling rate that produces the assembly with the lowest number of ambiguities. This process is done individually for each sample.
 
 Once the best sampling rate for each sample is available, the pipeline will produce a consolidated alignment based on assemblies produced with those sampling rates.
 
@@ -16,15 +16,15 @@ Once the best sampling rate for each sample is available, the pipeline will prod
 
 ## How the pipeline was designed
 
-The program contains a master.sh script that loads the files and distributes the jobs in your cluster. Each sample passes trough four stages:
+The program contains a master.sh script that loads the files and distributes the jobs in your cluster. Each sample passes through four stages:
 1. Sample_Reads: Subsample reads starting at rate 0.05.
 2. Assembly_Reads: Assemble the sequence.
 3. Alignment_Reads: Align the sequence to reference genome.
-4. Quality_Evaluation: Evaluate the quality of the alignment (only of the coding region. See [[Why providing the length of the coding region (-l)|Running the pipeline]].)
+4. Quality_Evaluation: Evaluate the quality of the alignment (only of the coding region. See [[Why provide the length of the coding region (-l)|Running the pipeline]].)
 
 If the assembly contains ambiguities, the process will restart from step one increasing the sampling rate by 0.05 at a time.
 
-To produce the final alignment, steps one and two are run using the best sampling rate and, inside Alignment_Reads, an additional master.sh script is invoked to combine the sequences in a single file an perform the alignment.
+To produce the final alignment, steps one and two are run using the best sampling rate and, inside Alignment_Reads, an additional master.sh script is invoked to combine the sequences in a single file and perform the alignment.
 
 <a name="algorithm" />
 
