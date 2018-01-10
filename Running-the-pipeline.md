@@ -38,9 +38,9 @@ where:
 
 <a name="running" />
 
-## Running the program
+## Running the algorithm
 
-1. Run the program in test mode. If you are lucky and all your sample assemble, after no more jobs are running, move to step 2.
+1. Run the program in test mode. If you are lucky and all your samples assemble, after no more jobs are running, move to step 2.
 2. Run the program again, with the same commands, but in final mode.
 3. Retrieve the results:
 
@@ -66,9 +66,9 @@ redo.csv: Samples that failed or were missing (See 4.)
 
 1. Tip: Run ./master_retrieve.sh while the pipeline is running to produce the terminated.csv and redo.csv files and get a glimpse on how many files have gone to completion, then decide if stopping the current processes and running the program in final mode. Running master_retrieve.sh won't generate any conflict with other processes, just bear in mind that the terminated.csv and redo.csv files will be updated when running the pipeline in final mode.
 
-### When things don't run
+### When things don't run...
 2. Some samples may never produce results (maybe the quality of reads isn't good.) My recommendation is: first, try to get as many samples as you can; then, if there are samples that are indispensable for your study, try to run the pipeline on one at a time and keep an eye on Quality_Evaluation/Results. If you don't get anything, look in the Results directories for each step and find where things went awry. The \*.log in each directory can also be of utility to find errors.
-3. If you are feeding the pipeline with fastq files and aren't getting anything in Quality_Evaluation/Results, the headers in your fastq files could be the problem. To be taken by MITObim, fastq files must, first, have headers with structures *@reads.1/1* and *@reads.1/2* for the forward and reverse reads, and second, the third line of each read must be + and nothing else. If you suspect these are your problems, untar one file from Sample_Reads/Results and check. If the files don't match was is described above, edit Sample_Reads/Code/subordinate_for_fastq.sh to fix the format (We tried to handle this problem with a very general regex, but some combinations may have flown over our heads.)
+3. If you are feeding the pipeline with fastq files and aren't getting anything in Quality_Evaluation/Results, the headers in your fastq files could be the problem. To be taken by MITObim, fastq files must, first, have headers with structures *@reads.1/1* and *@reads.1/2* for the forward and reverse reads, and second, the third line of each read must be + and nothing else. If you suspect these are your problems, untar one file from Sample_Reads/Results and check. If the files don't match what is described above, edit Sample_Reads/Code/subordinate_for_fastq.sh to fix the format (I tried to handle this problem with a very general regex, but some combinations may have flown over my head.)
 
 ### Choosing the assembly modes
 4. Selecting an assembly mode depends on how strict you want to be with you ambiguities. From less to more strict, the parameters are:
