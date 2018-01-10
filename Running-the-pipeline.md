@@ -81,7 +81,7 @@ redo.csv: Samples that failed or were missing (See 4.)
 ```
 
 ### Why provide the length of the coding region (-l)
-5. MITObim produces terrible results when assembling the d-loop. For this reason, this section of the genome is not considered during the assembly quality check and the program must be informed where to make cut. For example, the [Agamp3 mitochondrial reference genome](https://www.ncbi.nlm.nih.gov/nuccore/309056/) has its last coding base on position 14844; therefore, the user must provide parameter `-l 14844`. The final alignment will contain the d-loop, though. It's up to the user what to do with it.
+5. MITObim produces terrible results when assembling the d-loop. For this reason, this section of the genome is not considered during the assembly quality check and the program must be informed where to make cut. For example, the [Agamp3 mitochondrial reference genome](https://www.ncbi.nlm.nih.gov/nuccore/309056/) has its last coding base on position 14844; therefore, the user must provide parameter `-l 14844`. The final alignment will contain the d-loop, though. It's up to the user what to do with it. Also, if you want to use all your reference sequence for the quality check, simply provide it full length.
 
 ### Adapting the pipeline to your input format
 6. [MITObim](https://github.com/chrishah/MITObim) has to know the technology used to produce your data. This pipeline is pre-designed to run with SOLEXA. If you're using a different technology, edit the Assembly_Reads/Code/manisfest\*.conf files accordingly. More info on that [here](http://mira-assembler.sourceforge.net/docs/DefinitiveGuideToMIRA.html).
