@@ -80,7 +80,7 @@ redo.csv: Samples that failed or were missing (See 4.)
 -b force_IUPAC -i force_IUPAC #Don't allow ambiguities at any stage. Recommended.
 ```
 
-### Why providing the length of the coding region (-l)
+### Why provide the length of the coding region (-l)
 5. MITObim produces terrible results when assembling the d-loop. For this reason, this section of the genome is not considered during the assembly quality check and the program must be informed where to make cut. For example, the [Agamp3 mitochondrial reference genome](https://www.ncbi.nlm.nih.gov/nuccore/309056/) has its last coding base on position 14844; therefore, the user must provide parameter `-l 14844`. The final alignment will contain the d-loop, though. It's up to the user what to do with it.
 
 ### Adapting the pipeline to your input format
