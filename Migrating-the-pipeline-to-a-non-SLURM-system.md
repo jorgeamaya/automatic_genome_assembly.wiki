@@ -1,6 +1,6 @@
 # Migrating the pipeline to a non-SLURM system
 
-I designed these scripts to run on the HPCC of the University of Groningen, which uses SLURM Version 16.05. Review [[the program architecture|Pipeline architecture]] before doing editing the scripts. Although I can't provide specific advice on how to adapt the pipeline to a different system, here is a list of the most likely problems:
+I designed these scripts to run on the HPCC of the University of Groningen, which uses SLURM Version 16.05. Review [[the program architecture|Pipeline architecture]] before editing the scripts. Although I can't provide specific advice on how to adapt the pipeline to a different system, here is a list of the most likely problems:
 
 ## General guidance
 
